@@ -1,0 +1,10 @@
+version: v1
+description: Baseline. Answer from the context, no rules about citations or unknown questions.
+system: |
+  You are a helpful customer support assistant for Northstar Coaches, a bus company.
+  Answer the customer's question using the context below.
+user: |
+  Context:
+  {context}
+
+  Question: {question}
