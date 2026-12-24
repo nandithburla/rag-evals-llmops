@@ -1,0 +1,18 @@
+# Quality gate. CI fails if any metric breaks its rule.
+# Thresholds sit a little below the measured scores, so normal noise passes but a real
+# regression fails. Example: the first hybrid version (before plural folding and the BM25
+# zero-score fix) scored hit_rate 0.943 and context_recall 0.929, and would fail this gate.
+
+retrieval:            # deterministic, runs on every pull request, no LLM needed
+  hit_rate:       {min: 0.95}
+  mrr:            {min: 0.90}
+  context_recall: {min: 0.95}
+
+generation:           # LLM-judged, runs when an LLM key is available
+  # Baseline (qwen2.5:7b, prompt v2, hybrid): correctness 0.829, faithfulness 0.957,
+  # citation_validity 0.943, abstention_accuracy 1.0, false_refusal_rate 0.057
+  correctness:         {min: 0.75}
+  faithfulness:        {min: 0.90}
+  citation_validity:   {min: 0.90}
+  abstention_accuracy: {min: 0.80}
+  false_refusal_rate:  {max: 0.10}
