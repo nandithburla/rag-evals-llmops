@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Local cache: embedding model, search index, traces, logs
+.cache/
+
+# Eval reports are produced by each run (CI uploads them as artifacts).
+# Keep only the curated baseline reports in evals/results/.
+evals/reports/
+
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
